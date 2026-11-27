@@ -27,6 +27,7 @@
 		OS_RELEASE_NOTES,
 		OS_NOTES,
 		OS_SHOTS,
+		OS_APT,
 		type Iso
 	} from '#lib/os';
 
@@ -257,8 +258,20 @@
 					<h3 class="card-title">Changed your mind after installing?</h3>
 					<p class="card-text">
 						<code>omaxian-optional</code> adds any optional group or app later. Updates come through
-						apt, from Devuan and from the signed repository at <code>apt.omaxian.org</code>.
+						apt, from Devuan and from the signed repository at
+						<a href={OS_APT.href}><code>apt.omaxian.org</code></a>, suite
+						<code>{OS_APT.suite}</code>.
 					</p>
+					<dl class="digest apt">
+						<dt>keyring</dt>
+						<dd><a href={OS_APT.keyringHref}>{OS_APT.keyringHref}</a></dd>
+						<dt>sha256</dt>
+						<dd>{OS_APT.keyringSha256}</dd>
+						<dt>signing subkey</dt>
+						<dd>{OS_APT.signingSubkey}</dd>
+						<dt>primary</dt>
+						<dd>{OS_APT.primary}</dd>
+					</dl>
 				</div>
 				<CodeBlock label="on an installed system" lines={OS_OPTIONAL} />
 			</div>
@@ -467,6 +480,12 @@
 		margin: 0;
 		color: color-mix(in srgb, var(--omx-bone) 62%, transparent);
 		overflow-wrap: anywhere;
+	}
+	.digest.apt {
+		margin-top: 1.25rem;
+	}
+	.digest.apt a {
+		color: inherit;
 	}
 	.steps {
 		display: grid;

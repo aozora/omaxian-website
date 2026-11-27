@@ -1,8 +1,9 @@
 // Shared content for the Omaxian landing pages.
 // Sourced from github.com/aozora/omaxian (README, install-scripts.md,
 // community-plugins/README.md, community-apps/README.md, Omarchy v4.5.0 port).
-// Last synced: 2026-11-16 — community-apps from omaxian `dev` (Plain, Omacalc,
-// Omacut, Omawrite, Folio); shell badge v1.2.2 (published in OS 0.2.1).
+// Last synced: 2026-11-27 — omaxian v1.2.4 (v1.2.3 and v1.2.4 release notes,
+// community-apps/README.md, community-plugins/README.md). The repo’s main
+// branch may move ahead of this tag.
 
 export const REPO = 'https://github.com/aozora/omaxian';
 export const LATEST_RELEASE = 'https://github.com/aozora/omaxian/releases/latest';
@@ -12,8 +13,8 @@ export const QUICKSHELL_INSTALL = 'https://quickshell.org/docs/guide/install/';
 export const COMMUNITY_PLUGINS_DIR = `${REPO}/tree/main/community-plugins`;
 export const COMMUNITY_APPS_DIR = `${REPO}/tree/main/community-apps`;
 
-/** Shell release tag published in the OS ISOs (omaxian v1.2.2; repo version file may lag). */
-export const SHELL_VERSION = '1.2.2';
+/** Published shell release. v1.2.3 and v1.2.4 are both released; the OS ISOs ship v1.2.4. */
+export const SHELL_VERSION = '1.2.4';
 
 /** Upstream Omarchy tag this shell tracks. */
 export const OMARCHY_VERSION = '4.5.0';
@@ -129,8 +130,15 @@ export const FEATURES: Feature[] = [
 	},
 	{
 		title: 'Agents',
+		key: 'Super+Shift+Ctrl+A',
 		blurb:
 			'Bar meter and panel for AI coding subscriptions — limits, balances and local stats across major providers.'
+	},
+	{
+		title: 'Lock screen',
+		key: 'Super+Ctrl+L',
+		blurb:
+			'i3lock-omaxian: a still image, or a rotating slideshow with video playback. Idle lock uses xss-lock.'
 	},
 	{
 		title: 'Languages',
@@ -147,7 +155,7 @@ export const FEATURES: Feature[] = [
 	{
 		title: 'Community apps',
 		blurb:
-			'Standalone ports — recorders, editors, calculator, Folio and more — their own process and launcher, not shell plugins.'
+			'Eighteen standalone ports — file manager, viewers, editors, games, a theme maker and local music — each its own process and launcher, not a shell plugin.'
 	}
 ];
 
@@ -267,6 +275,13 @@ export const COMMUNITY_PLUGINS: CommunityPlugin[] = [
 		upstream: 'AksharP5/omarchy-radio-atlas',
 		href: 'https://github.com/AksharP5/omarchy-radio-atlas',
 		blurb: 'World radio on a rotatable globe — play stations through the shell media controls.'
+	},
+	{
+		id: 'io.github.borferkic.bose',
+		label: 'Bose QC Ultra',
+		upstream: 'borferkic/bose-omarchy',
+		href: 'https://github.com/borferkic/bose-omarchy',
+		blurb: 'Bose QC Ultra battery, modes and EQ over BMAP RFCOMM, using python3 and BlueZ.'
 	}
 ];
 
@@ -349,7 +364,75 @@ export const COMMUNITY_APPS: CommunityApp[] = [
 		upstream: 'omacom/folio',
 		href: 'https://github.com/omacom/folio',
 		blurb:
-			'Qt Quick file manager — grid, list and columns, Space previews, trash and drives, Omarchy theme.'
+			'Qt Quick file manager — grid, list and columns, Open and Save dialogs, Space previews, trash and drives, Omarchy theme.'
+	},
+	{
+		id: 'omaview',
+		label: 'Omaview',
+		upstream: 'omacom/omaview',
+		href: 'https://github.com/omacom/omaview',
+		blurb:
+			'Qt Quick picture viewer and media player. Optional heif-thumbnailer covers HEIC and AVIF.'
+	},
+	{
+		id: 'hype',
+		label: 'Hype',
+		upstream: 'omacom/hype',
+		href: 'https://github.com/omacom/hype',
+		blurb: 'Qt Quick Markdown presentations, with a visual slide editor.'
+	},
+	{
+		id: 'cards',
+		label: 'Cards',
+		upstream: 'omacom/cards',
+		href: 'https://github.com/omacom/cards',
+		blurb: 'Qt Quick Klondike solitaire.'
+	},
+	{
+		id: 'checkmate',
+		label: 'Checkmate',
+		upstream: 'omacom/checkmate',
+		href: 'https://github.com/omacom/checkmate',
+		blurb: 'Qt Quick 3D chess.'
+	},
+	{
+		id: 'aether',
+		label: 'Aether',
+		upstream: 'omacom/aether',
+		href: 'https://github.com/omacom/aether',
+		blurb:
+			'Wails and WebKitGTK theme maker. omarchy-theme-set honors OMARCHY_THEME_SKIP_BACKGROUND so Aether can set the background itself.'
+	},
+	{
+		id: 'omarchy-local-ai',
+		label: 'omarchy-local-ai',
+		upstream: 'omacom/omarchy-local-ai',
+		href: 'https://github.com/omacom/omarchy-local-ai',
+		blurb:
+			'systemd-free local model engine on rootless Podman. The pre-built payload is the engine tree, not one desktop binary. No Spark pairing and no tailnet sharing.'
+	},
+	{
+		id: 'flowtunes',
+		label: 'Flowtunes',
+		upstream: 'omacom/flowtunes',
+		href: 'https://github.com/omacom/flowtunes',
+		blurb: 'Endless local music. Needs omarchy-local-ai.'
+	},
+	{
+		id: 'fantasi',
+		label: 'Fantasi',
+		upstream: 'omacom/fantasi',
+		href: 'https://github.com/omacom/fantasi',
+		blurb:
+			'Local image, video and music. Needs omarchy-local-ai. Only the music model has been run.'
+	},
+	{
+		id: 'omareel',
+		label: 'Omareel',
+		upstream: 'omacom/omareel',
+		href: 'https://github.com/omacom/omareel',
+		blurb:
+			'Qt Quick and Rust screen recorder and editor. X11 capture goes through Flatpak gpu-screen-recorder. On a single monitor the overlays stay in the capture.'
 	}
 ];
 
@@ -359,7 +442,7 @@ export const INSTALL_ONESHOT: string[] = [
 ];
 
 export const QUICKSHELL_NOTE =
-	'The shell needs Quickshell ≥ 0.2 (0.3.x tested). Debian 13+ usually gets it from backports; on older Debian or Devuan without that, build from source.';
+	'The shell needs Quickshell ≥ 0.2 (0.3.x tested). Debian 13 and Devuan Excalibur get it from backports; on older Debian or Devuan, build from source.';
 
 export interface Shot {
 	src: string;
