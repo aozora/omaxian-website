@@ -14,9 +14,8 @@
 		OS_BASE,
 		OS_TAGLINE,
 		OS_PITCH,
-		ISOS,
+		OS_ISO,
 		OS_REQUIREMENTS,
-		OS_SHA256SUMS_HREF,
 		OS_VERIFY,
 		OS_FEATURES,
 		OS_STACK,
@@ -27,15 +26,14 @@
 		OS_RELEASE_NOTES,
 		OS_NOTES,
 		OS_SHOTS,
-		OS_APT,
-		type Iso
+		OS_APT
 	} from '#lib/os';
 
 	const posthogConfigured = PUBLIC_POSTHOG_PROJECT_TOKEN && PUBLIC_POSTHOG_HOST;
 
-	function onDownload(iso: Iso) {
+	function onDownload() {
 		if (posthogConfigured) {
-			posthog.capture('iso_download_clicked', { flavor: iso.id, version: OS_VERSION });
+			posthog.capture('iso_download_clicked', { version: OS_VERSION });
 		}
 	}
 
@@ -178,41 +176,32 @@
 				<p class="kicker"><span class="star"></span>Download</p>
 				<h2 class="h2">Get {OS_VERSION} “{OS_CODENAME}”</h2>
 				<p class="lede">
-					Two images of the same release. Both boot BIOS and UEFI, run a live session and install
-					with Calamares.
+					One image. It boots BIOS and UEFI, runs a live session and installs with Calamares.
 				</p>
 			</div>
 
-			<div class="tiles cols-2">
-				{#each ISOS as iso (iso.id)}
-					<article class="panel iso" class:preferred={iso.id === 'base'}>
-						<header>
-							<h3>{iso.label}</h3>
-							<span class="size">{iso.size}</span>
-						</header>
-						<p class="iso-blurb">{iso.blurb}</p>
-						<ul class="ticks">
-							{#each iso.points as point (point)}
-								<li>{point}</li>
-							{/each}
-						</ul>
-						<div class="iso-actions">
-							<a
-								class="btn {iso.id === 'base' ? 'primary' : 'ghost'}"
-								href={iso.href}
-								onclick={() => onDownload(iso)}>Download {iso.label} ISO</a
-							>
-							<a class="sha" href={iso.sha256Href}>.sha256 file</a>
-						</div>
-						<dl class="digest">
-							<dt>size</dt>
-							<dd>{iso.bytesLabel}</dd>
-							<dt>sha256</dt>
-							<dd>{iso.sha256}</dd>
-						</dl>
-					</article>
-				{/each}
-			</div>
+			<article class="panel iso">
+				<header>
+					<h3>amd64 ISO</h3>
+					<span class="size">{OS_ISO.size}</span>
+				</header>
+				<p class="iso-blurb">{OS_ISO.blurb}</p>
+				<ul class="ticks">
+					{#each OS_ISO.points as point (point)}
+						<li>{point}</li>
+					{/each}
+				</ul>
+				<div class="iso-actions">
+					<a class="btn primary" href={OS_ISO.href} onclick={onDownload}>Download ISO</a>
+					<a class="sha" href={OS_ISO.sha256Href}>.sha256 file</a>
+				</div>
+				<dl class="digest">
+					<dt>size</dt>
+					<dd>{OS_ISO.bytesLabel}</dd>
+					<dt>sha256</dt>
+					<dd>{OS_ISO.sha256}</dd>
+				</dl>
+			</article>
 
 			<ol class="steps">
 				{#each OS_STEPS as step, i (step.title)}
@@ -227,8 +216,8 @@
 			</ol>
 			<CodeBlock label="verify, then write to a USB stick (replace /dev/sdX)" lines={OS_VERIFY} />
 			<p class="sub">
-				<a href={OS_SHA256SUMS_HREF}>SHA256SUMS</a> lists both images. Double-check the device name
-				before running <code>dd</code>: it overwrites whatever you point it at.
+				Double-check the device name before running <code>dd</code>: it overwrites whatever you
+				point it at.
 			</p>
 		</div>
 	</section>
@@ -425,7 +414,7 @@
 		flex-direction: column;
 		gap: 0.85rem;
 	}
-	.iso.preferred {
+	.iso {
 		border-color: color-mix(in srgb, var(--omx-accent) 60%, transparent);
 	}
 	.iso header {

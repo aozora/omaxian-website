@@ -1,7 +1,7 @@
 // Shared content for the Omaxian landing pages.
 // Sourced from github.com/aozora/omaxian (README, install-scripts.md,
 // community-plugins/README.md, community-apps/README.md, Omarchy v4.5.0 port).
-// Last synced: 2026-11-27 — omaxian v1.2.4 (v1.2.3 and v1.2.4 release notes,
+// Last synced: 2026-11-30 — omaxian v1.3.2 (v1.2.5 to v1.3.2 release notes,
 // community-apps/README.md, community-plugins/README.md). The repo’s main
 // branch may move ahead of this tag.
 
@@ -13,11 +13,11 @@ export const QUICKSHELL_INSTALL = 'https://quickshell.org/docs/guide/install/';
 export const COMMUNITY_PLUGINS_DIR = `${REPO}/tree/main/community-plugins`;
 export const COMMUNITY_APPS_DIR = `${REPO}/tree/main/community-apps`;
 
-/** Published shell release. v1.2.3 and v1.2.4 are both released; the OS ISOs ship v1.2.4. */
-export const SHELL_VERSION = '1.2.4';
+/** Published shell release. The OS ISO ships the same tag. */
+export const SHELL_VERSION = '1.3.2';
 
 /** Upstream Omarchy tag this shell tracks. */
-export const OMARCHY_VERSION = '4.5.0';
+export const OMARCHY_VERSION = '4.6.0-rc1';
 
 // Site-wide (index page): the two ways to get Omaxian.
 export const SITE_TAGLINE =
@@ -120,6 +120,15 @@ export const FEATURES: Feature[] = [
 		blurb: 'Bar, dock, fonts, keyboard layouts and startup apps in a real window — no config files.'
 	},
 	{
+		title: 'App grid',
+		blurb: 'Apps in the menu opens a searchable grid: type to filter, then press Enter or click.'
+	},
+	{
+		title: 'Notification history',
+		key: 'Super+Shift+Alt+,',
+		blurb: 'Bring back what you missed. The last 50 notifications are kept.'
+	},
+	{
 		title: 'Dock',
 		blurb: 'Pinned apps, running-app dots and hover magnification.'
 	},
@@ -150,7 +159,8 @@ export const FEATURES: Feature[] = [
 	},
 	{
 		title: 'Community plugins',
-		blurb: 'Opt-in weather, calculator, email and more — each checked with omarchy-plugin-check.'
+		blurb:
+			'Opt-in weather, calculator, email and more. Add or remove them any time with omaxian-plugins.sh.'
 	},
 	{
 		title: 'Community apps',
@@ -282,6 +292,13 @@ export const COMMUNITY_PLUGINS: CommunityPlugin[] = [
 		upstream: 'borferkic/bose-omarchy',
 		href: 'https://github.com/borferkic/bose-omarchy',
 		blurb: 'Bose QC Ultra battery, modes and EQ over BMAP RFCOMM, using python3 and BlueZ.'
+	},
+	{
+		id: 'io.github.dadofsambonzuki.chezmoi-hound',
+		label: 'Chezmoi Hound',
+		upstream: 'dadofsambonzuki/chezmoi-hound',
+		href: 'https://github.com/dadofsambonzuki/chezmoi-hound',
+		blurb: 'Dotfile drift count in the bar, with chezmoi commit, push and apply actions.'
 	}
 ];
 
@@ -296,6 +313,7 @@ export interface CommunityApp {
 // Standalone apps. Not installed by scripts/setup.sh, install.sh, or deploy.sh.
 // Install via omaxian-install.sh TUI or scripts/install-community-apps.sh.
 // Each app's install.sh downloads a pinned binary by default; --from-source builds.
+// disktree currently has no pin, so it always builds from source.
 export const COMMUNITY_APPS: CommunityApp[] = [
 	{
 		id: 'omarchy-meeting-recorder',
@@ -303,7 +321,7 @@ export const COMMUNITY_APPS: CommunityApp[] = [
 		upstream: 'jankeesvw/omarchy-meeting-recorder',
 		href: 'https://github.com/jankeesvw/omarchy-meeting-recorder',
 		blurb:
-			'GTK 4 recorder — mic and system audio as two tracks, local whisper.cpp transcription, optional waveform on the bar.'
+			'GTK 4 recorder — system audio and each microphone on separate tracks, local whisper.cpp transcription, optional waveform on the bar.'
 	},
 	{
 		id: 'monologue',
@@ -364,7 +382,7 @@ export const COMMUNITY_APPS: CommunityApp[] = [
 		upstream: 'omacom/folio',
 		href: 'https://github.com/omacom/folio',
 		blurb:
-			'Qt Quick file manager — grid, list and columns, Open and Save dialogs, Space previews, trash and drives, Omarchy theme.'
+			'Qt Quick file manager — grid, list and columns, Open and Save dialogs, Space previews, archive extraction, trash and drives, Omarchy theme.'
 	},
 	{
 		id: 'omaview',
