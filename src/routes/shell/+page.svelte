@@ -181,7 +181,7 @@
 					<p class="group-note">
 						Standalone GTK and Qt programs with their own window. Install with
 						<code>scripts/install-community-apps.sh</code>, which downloads a pinned binary, or
-						builds from source with <code>--from-source</code>.
+						builds from source with <code>--from-source</code>. Disktree always builds from source.
 					</p>
 					<ul class="rows">
 						{#each COMMUNITY_APPS as app (app.id)}

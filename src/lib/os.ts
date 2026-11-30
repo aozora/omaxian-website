@@ -1,17 +1,17 @@
 // Shared content for the Omaxian OS page.
-// Release metadata matches the published 0.3 images at download.omaxian.org/releases/0.3/.
-// Last synced: 2026-11-27 — Omaxian OS 0.3 “Space Cat” (shell v1.2.4, Linux 7.x and Mesa
+// Release metadata matches the published 0.4.1 image at download.omaxian.org/releases/0.4.1/.
+// Last synced: 2026-11-30 — Omaxian OS 0.4.1 “Tato Shippuden” (shell v1.3.2, Linux 7.x and Mesa
 // from excalibur-backports). Facts are from aozora/omaxian-os branch omaxian-os-build
-// (README, docs/test-report-0.3.md, docs/signing-key.md, merged PR #2) and the live files.
+// (README, CHANGELOG, docs/voxtype.md, docs/signing-key.md) and the live files.
 
 import { SHELL_VERSION, type Shot } from '#lib/omaxian';
 
 export const OS_REPO = 'https://github.com/aozora/omaxian-os';
 
-export const OS_VERSION = '0.3';
-export const OS_CODENAME = 'Space Cat';
-/** Filename slug for OS_CODENAME, as published in the ISO names. */
-const OS_CODENAME_SLUG = 'space-cat';
+export const OS_VERSION = '0.4.1';
+export const OS_CODENAME = 'Tato Shippuden';
+/** Filename slug for OS_CODENAME, as published in the ISO name. */
+const OS_CODENAME_SLUG = 'tato-shippuden';
 export const OS_BASE = 'Devuan 6 “Excalibur”';
 
 export const OS_TAGLINE = 'A Devuan-based Linux distribution with Omaxian as the desktop';
@@ -35,8 +35,6 @@ export const OS_SCOPE =
 const DOWNLOAD_BASE = `https://download.omaxian.org/releases/${OS_VERSION}`;
 
 export interface Iso {
-	id: 'base' | 'full';
-	label: string;
 	file: string;
 	href: string;
 	sha256Href: string;
@@ -50,79 +48,33 @@ export interface Iso {
 	points: string[];
 }
 
-function formatBytes(bytes: number): string {
-	return `${bytes.toLocaleString('en-US')} bytes`;
-}
+const ISO_FILE = `omaxian-${OS_VERSION}-${OS_CODENAME_SLUG}-amd64.iso`;
+const ISO_BYTES = 3_714_871_296;
 
-function formatGigabytes(bytes: number): string {
-	return `${(bytes / 1_000_000_000).toFixed(2)} GB`;
-}
-
-function isoFile(id: Iso['id']): string {
-	return `omaxian-${id}-${OS_VERSION}-${OS_CODENAME_SLUG}-amd64.iso`;
-}
-
-function iso(
-	id: Iso['id'],
-	label: string,
-	bytes: number,
-	sha256: string,
-	blurb: string,
-	points: string[]
-): Iso {
-	const file = isoFile(id);
-	return {
-		id,
-		label,
-		file,
-		href: `${DOWNLOAD_BASE}/${file}`,
-		sha256Href: `${DOWNLOAD_BASE}/${file}.sha256`,
-		sha256,
-		bytesLabel: formatBytes(bytes),
-		size: formatGigabytes(bytes),
-		blurb,
-		points
-	};
-}
-
-export const ISOS: Iso[] = [
-	iso(
-		'base',
-		'Base',
-		3_610_511_360,
-		'a68c7a72a0ece8c747636b14b30529138c0f458f44af616d2edfc7fd0ac51550',
-		'Desktop and core apps. The rest comes from the network.',
-		[
-			'Optional app groups are picked in the installer and downloaded during install',
-			'If you install offline, optional picks are applied by the first-boot service once online',
-			'Flatpaks and AppImages are fetched on first boot. ONLYOFFICE is already on the disc'
-		]
-	),
-	iso(
-		'full',
-		'Full',
-		9_342_722_048,
-		'74622811ae8a41d3bae66b87c6c8bb07e6335402d0a2bbe8410337cd0c16088c',
-		'Everything on the disc. Installs without a network.',
-		[
-			'Offline package pool for every optional app group',
-			'Flatpaks preinstalled, and the bundled AppImages copied in at first login',
-			'OpenRA content for Tiberian Dawn, Dune 2000 and Red Alert',
-			'Extra opt-in group: voice dictation (VoxType)'
-		]
-	)
-];
+/** Each release is a single image. */
+export const OS_ISO: Iso = {
+	file: ISO_FILE,
+	href: `${DOWNLOAD_BASE}/${ISO_FILE}`,
+	sha256Href: `${DOWNLOAD_BASE}/${ISO_FILE}.sha256`,
+	sha256: '62fc70b27182c54ec07bc93b743a663aec7f4b17d9320755734e6004297a6adc',
+	bytesLabel: `${ISO_BYTES.toLocaleString('en-US')} bytes`,
+	size: `${(ISO_BYTES / 1_000_000_000).toFixed(2)} GB`,
+	blurb: 'Desktop, core apps and voice dictation. The optional app groups come from the network.',
+	points: [
+		'Optional app groups are picked in the installer and downloaded during install',
+		'If you install offline, optional picks are applied by the first-boot service once online',
+		'Flatpaks and AppImages are fetched on first boot. ONLYOFFICE is already on the disc',
+		'VoxType voice dictation is preinstalled; its speech model downloads on first use'
+	]
+};
 
 export const OS_REQUIREMENTS =
-	'64-bit x86 PC (amd64), BIOS or UEFI, 2 GB RAM, 20 GB disk. Base ISO installs want a network.';
-
-/** Combined checksum file for every image in this release. */
-export const OS_SHA256SUMS_HREF = `${DOWNLOAD_BASE}/SHA256SUMS`;
+	'64-bit x86 PC (amd64), BIOS or UEFI, 2 GB RAM, 20 GB disk. Optional apps need a network.';
 
 /** Shell steps to verify and flash a downloaded ISO. */
 export const OS_VERIFY: string[] = [
-	`sha256sum -c ${isoFile('base')}.sha256`,
-	`sudo dd if=${isoFile('base')} of=/dev/sdX bs=4M status=progress oflag=sync`
+	`sha256sum -c ${OS_ISO.file}.sha256`,
+	`sudo dd if=${OS_ISO.file} of=/dev/sdX bs=4M status=progress oflag=sync`
 ];
 
 export interface OsFeature {
@@ -159,12 +111,27 @@ export const OS_FEATURES: OsFeature[] = [
 	{
 		title: 'Typecase and MyGo Music',
 		blurb:
-			'Typecase is a font canvas in a Chromium window, so Chromium is in the base image. MyGo Music plays audio.'
+			'Typecase is a font canvas in a Chromium window, so Chromium is in the image. MyGo Music plays audio.'
 	},
 	{
 		title: 'Community apps and plugins',
 		blurb:
-			'All eighteen community apps are in every home, from sha256-pinned pre-built binaries, including Flowtunes, Fantasi and omarchy-local-ai. Community plugins are seeded and enabled. The PulseAudio speaker calibrator is seeded and left off, because the session is PipeWire.'
+			'All eighteen community apps are in every home, built ahead of time, so nothing compiles on your machine. Community plugins are optional: tick them on the installer’s Community plugins page.'
+	},
+	{
+		title: 'An app grid',
+		blurb:
+			'Apps in the Omaxian menu opens a searchable grid. Type to filter, move with the arrow keys, launch with Enter or a click.'
+	},
+	{
+		title: 'Voice dictation',
+		blurb:
+			'VoxType is preinstalled. Super+Ctrl+V dictates to the clipboard; the speech model is downloaded the first time you use it.'
+	},
+	{
+		title: 'A welcome window',
+		blurb:
+			'At the first login it explains how to add apps, set up VoxType and manage plugins. Reopen it from the Omaxian menu under Welcome.'
 	},
 	{
 		title: 'Laptop hardware, without systemd',
@@ -240,11 +207,11 @@ export interface OsStep {
 export const OS_STEPS: OsStep[] = [
 	{
 		title: 'Download and verify',
-		text: 'Pick an image above, then check it against its .sha256 file.'
+		text: 'Download the image above, then check it against its .sha256 file.'
 	},
 	{
 		title: 'Write it to a USB stick',
-		text: 'dd works, and so does any image writer you already use. 4 GB is enough for Base, 16 GB for Full.'
+		text: 'dd works, and so does any image writer you already use. A 4 GB stick is enough.'
 	},
 	{
 		title: 'Boot, look around, install',
@@ -261,7 +228,8 @@ export interface TermLine {
 export const OS_OPTIONAL: TermLine[] = [
 	{ cmd: 'omaxian-optional', note: 'interactive menu' },
 	{ cmd: 'omaxian-optional list', note: 'groups and AppImages, with status' },
-	{ cmd: 'omaxian-optional install containers shotcut' }
+	{ cmd: 'omaxian-optional install containers shotcut' },
+	{ cmd: 'omaxian-plugins', note: 'add or remove community plugins' }
 ];
 
 export const OS_FIT = {
@@ -329,7 +297,7 @@ export const OS_APPS: AppGroup[] = [
 	},
 	{
 		title: 'Community plugins',
-		note: 'Seeded into every home and enabled. The PulseAudio speaker calibrator is seeded and left off.',
+		note: 'On the disc, none ticked by default. Pick them in the installer, or later from Setup > Plugins > Change installed plugins.',
 		apps: [
 			'Nag',
 			'Better Weather',
@@ -346,7 +314,8 @@ export const OS_APPS: AppGroup[] = [
 			'yt-dlp',
 			'OmaKeePick',
 			'Radio Atlas',
-			'Bose QC Ultra'
+			'Bose QC Ultra',
+			'Chezmoi Hound'
 		]
 	},
 	{
@@ -368,7 +337,7 @@ export const OS_APPS: AppGroup[] = [
 	},
 	{
 		title: 'Flatpaks and AppImages',
-		note: 'Flatpaks come from Flathub at first boot, and are preinstalled on the full ISO. ONLYOFFICE is bundled in both images. OpenRA content is on the full ISO only.',
+		note: 'Flatpaks come from Flathub and AppImages are downloaded at first boot. ONLYOFFICE is bundled in the image.',
 		apps: [
 			'Discord',
 			'Telegram',
@@ -378,7 +347,6 @@ export const OS_APPS: AppGroup[] = [
 			'Proton Mail Bridge',
 			'Podman Desktop',
 			'GPU Screen Recorder',
-			'g4music',
 			'ONLYOFFICE',
 			'Obsidian',
 			'LocalSend',
@@ -399,15 +367,26 @@ export interface OsReleaseNote {
 /** Newest first. Describes what changed in a point release; the rest of this file describes the current images. */
 export const OS_RELEASE_NOTES: OsReleaseNote[] = [
 	{
-		version: '0.3',
+		version: '0.4.1',
 		points: [
-			`Omaxian shell v${SHELL_VERSION}. v1.2.3 and v1.2.4 are both released; these images ship v1.2.4. 0.2.1 shipped shell v1.2.2. The codename is still Space Cat.`,
-			'Linux 7.x and Mesa come from excalibur-backports, unpinned within that suite, so the build takes whatever that suite has.',
-			'Strata 1.2.2 is the default file manager. The installer can still choose Folio; both stay installed.',
-			'OmaView is the default for the image and video types it claims, and it refuses PDF. vlc, imv and nsxiv are not installed. Audio types open in MyGo Music. Typecase, a Chromium app window, is installed, so Chromium is in the base image.',
-			'Eighteen community apps install from sha256-pinned pre-built binaries, including Flowtunes, Fantasi and omarchy-local-ai. Community plugins are seeded and enabled. The PulseAudio speaker calibrator is seeded and left off.',
-			'The full ISO bundles OpenRA content for Tiberian Dawn, Dune 2000 and Red Alert. The base ISO does not.',
-			`Signed apt at ${OS_APT.href}, suite ${OS_APT.suite}: omaxian-base 0.3, omaxian-session 1.2.4-2, omaxian-strata 1.2.2-1, mygo-music 0.1.26. Keyring sha256 ${OS_APT.keyringSha256}. Signing subkey ${OS_APT.signingSubkey} (primary ${OS_APT.primary}).`
+			`Omaxian shell v${SHELL_VERSION}: an app grid under Menu > Apps, the Chezmoi Hound plugin, Folio 0.7.6 and Meeting Recorder 1.9.0.`,
+			'One ISO. The separate full image is gone.',
+			'VoxType 1.3.2 is preinstalled; the speech model is downloaded on first use.',
+			'A welcome window opens at the first login of an installed system.',
+			'Setup > Plugins > Change installed plugins adds or removes community plugins.',
+			'Fixed: the installer’s support and known-issues buttons open the browser, and “Add optional apps” no longer closes at once.',
+			`Signed apt at ${OS_APT.href}, suite ${OS_APT.suite}: omaxian-base 0.4.1, omaxian-session 1.3.2-1, omaxian-voxtype 1.3.2-1, omaxian-strata 1.2.2-2, mygo-music 0.1.26.`
+		]
+	},
+	{
+		version: '0.4',
+		points: [
+			'The codename is now Tato Shippuden.',
+			'A Community plugins page in the installer. The live session loads only the shell’s default plugins.',
+			'Add optional apps in the menu is now a searchable, multi-select terminal picker in your theme colors.',
+			'ymuse, viewnior and the G4Music Flatpak are removed.',
+			'Wi-Fi power saving is off, the system does not suspend when idle, and closing the lid on external power does nothing.',
+			'Fixed: apt no longer warns about the binary-all index of the Omaxian repository.'
 		]
 	}
 ];
@@ -415,7 +394,7 @@ export const OS_RELEASE_NOTES: OsReleaseNote[] = [
 export const OS_NOTES: string[] = [
 	'The live session logs in as user omaxian, in English. You can pick another language in the Calamares installer.',
 	'Man pages and docs are left off the live image. On an installed system, sudo omaxian-restore-docs puts them back.',
-	'Voice dictation (VoxType) on the full ISO needs an x86-64-v2 CPU. On older CPUs it refuses to install, cleanly.'
+	'Voice dictation (VoxType) needs an x86-64-v2 CPU. On older CPUs it exits with a clear message.'
 ];
 
 export const OS_SHOTS: Shot[] = [
@@ -453,5 +432,10 @@ export const OS_SHOTS: Shot[] = [
 		src: '/src/lib/assets/os-shots/desktop.png',
 		label: 'Desktop',
 		desc: 'The installed system: the Omaxian shell on i3.'
+	},
+	{
+		src: '/src/lib/assets/os-shots/welcome.png',
+		label: 'Welcome',
+		desc: 'At the first login: add apps, set up voice dictation, manage plugins.'
 	}
 ];
