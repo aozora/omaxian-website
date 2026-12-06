@@ -34,7 +34,7 @@
 				`Based on ${OS_BASE}: sysvinit, no systemd`,
 				'XLibre, i3 and the Omaxian shell as the only session',
 				'Live USB and a graphical installer, BIOS and UEFI',
-				'Eighteen community apps, plus the groups you pick'
+				'Nineteen community apps, plus the groups you pick'
 			],
 			cmd: null,
 			action: `Download ${OS_VERSION}`
@@ -164,7 +164,7 @@
 						</tr>
 						<tr>
 							<th scope="row">Apps</th>
-							<td>Eighteen community apps by default, plus optional groups</td>
+							<td>Nineteen community apps by default, plus optional groups</td>
 							<td>Yours, untouched</td>
 						</tr>
 						<tr>

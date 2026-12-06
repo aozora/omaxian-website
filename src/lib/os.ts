@@ -1,6 +1,6 @@
 // Shared content for the Omaxian OS page.
-// Release metadata matches the published 0.4.1 image at download.omaxian.org/releases/0.4.1/.
-// Last synced: 2026-11-30 — Omaxian OS 0.4.1 “Tato Shippuden” (shell v1.3.2, Linux 7.x and Mesa
+// Release metadata matches the published 0.4.2 image at download.omaxian.org/releases/0.4.2/.
+// Last synced: 2026-12-06 — Omaxian OS 0.4.2 “Tato Shippuden” (shell v1.3.3, Linux 7.x and Mesa
 // from excalibur-backports). Facts are from aozora/omaxian-os branch omaxian-os-build
 // (README, CHANGELOG, docs/voxtype.md, docs/signing-key.md) and the live files.
 
@@ -8,7 +8,7 @@ import { SHELL_VERSION, type Shot } from '#lib/omaxian';
 
 export const OS_REPO = 'https://github.com/aozora/omaxian-os';
 
-export const OS_VERSION = '0.4.1';
+export const OS_VERSION = '0.4.2';
 export const OS_CODENAME = 'Tato Shippuden';
 /** Filename slug for OS_CODENAME, as published in the ISO name. */
 const OS_CODENAME_SLUG = 'tato-shippuden';
@@ -49,14 +49,14 @@ export interface Iso {
 }
 
 const ISO_FILE = `omaxian-${OS_VERSION}-${OS_CODENAME_SLUG}-amd64.iso`;
-const ISO_BYTES = 3_714_871_296;
+const ISO_BYTES = 3_744_339_968;
 
 /** Each release is a single image. */
 export const OS_ISO: Iso = {
 	file: ISO_FILE,
 	href: `${DOWNLOAD_BASE}/${ISO_FILE}`,
 	sha256Href: `${DOWNLOAD_BASE}/${ISO_FILE}.sha256`,
-	sha256: '62fc70b27182c54ec07bc93b743a663aec7f4b17d9320755734e6004297a6adc',
+	sha256: '75abb9c9d81db0416ac603270e0d4d87cdbb87fce3056948a909f641616a35be',
 	bytesLabel: `${ISO_BYTES.toLocaleString('en-US')} bytes`,
 	size: `${(ISO_BYTES / 1_000_000_000).toFixed(2)} GB`,
 	blurb: 'Desktop, core apps and voice dictation. The optional app groups come from the network.',
@@ -91,7 +91,7 @@ export const OS_FEATURES: OsFeature[] = [
 	{
 		title: 'A graphical installer',
 		blurb:
-			'Calamares, with disk encryption, LVM or btrfs. It installs on BIOS and UEFI and sets up the matching GRUB.'
+			'Calamares, with LUKS2 disk encryption, LVM or btrfs. An encrypted install asks for the password once, on the Omaxian boot screen. It installs on BIOS and UEFI and sets up the matching GRUB.'
 	},
 	{
 		title: 'Pick your apps at install time',
@@ -116,7 +116,12 @@ export const OS_FEATURES: OsFeature[] = [
 	{
 		title: 'Community apps and plugins',
 		blurb:
-			'All eighteen community apps are in every home, built ahead of time, so nothing compiles on your machine. Community plugins are optional: tick them on the installer’s Community plugins page.'
+			'All nineteen community apps are in every home, built ahead of time, so nothing compiles on your machine. Community plugins are optional: tick them on the installer’s Community plugins page.'
+	},
+	{
+		title: 'Kept up to date, in your home too',
+		blurb:
+			'After an upgrade, the shell and the bundled apps in each home folder are brought up to date at the next login. Your settings and anything you edited are left alone, and replaced files are backed up.'
 	},
 	{
 		title: 'An app grid',
@@ -154,7 +159,7 @@ export interface StackLayer {
 export const OS_STACK: StackLayer[] = [
 	{
 		layer: 'Apps',
-		what: 'Eighteen community apps, two browsers, and your picks',
+		what: 'Nineteen community apps, two browsers, and your picks',
 		note: 'Brave and LibreWolf by default. Strata is the file manager. Optional groups are chosen in the installer.'
 	},
 	{
@@ -270,6 +275,7 @@ export const OS_APPS: AppGroup[] = [
 			'Omacut',
 			'Meeting Recorder',
 			'Omawrite',
+			'Omamail',
 			'Plain',
 			'Signed',
 			'Aether',
@@ -306,7 +312,6 @@ export const OS_APPS: AppGroup[] = [
 			'Proton Pass',
 			'Speaker Calibrator (PipeWire)',
 			'Speaker Calibrator (PulseAudio)',
-			'Omamail',
 			'Voxtype Aura',
 			'Calculator',
 			'Omastorm',
@@ -367,15 +372,29 @@ export interface OsReleaseNote {
 /** Newest first. Describes what changed in a point release; the rest of this file describes the current images. */
 export const OS_RELEASE_NOTES: OsReleaseNote[] = [
 	{
+		version: '0.4.2',
+		points: [
+			`Omaxian shell v${SHELL_VERSION}, synced to Omarchy 4.6.0: a transparent bar by default, dock visibility modes, a new logo and wordmark.`,
+			'Upgrades now update existing users too. At the next login the shell and bundled apps in your home are refreshed. Settings are never touched, and one edited shell file keeps your whole shell as it is. Replaced files go to ~/.local/state/omaxian/home-backup.',
+			'Apps: omarchy-local-ai 0.22.0, Omawrite 0.7.9, and newer Checkmate, Fantasi, Flowtunes and Folio. Omamail is now an app instead of a plugin.',
+			'Encrypted installs ask for the disk password once, on a new boot screen, and use LUKS2. Erase disk, Replace a partition and Install alongside make a separate, unencrypted 1 GiB /boot, so the kernel and initramfs are not encrypted. Systems already installed keep their partitions.',
+			'Compressed swap in RAM (zram), ntsync for Wine and Proton, and 4 GiB shader caches.',
+			'Hardware video decode and encode for Brave and Chromium, and AMD GPUs show up in btop.',
+			'With Folio as the default file manager, other apps’ Open and Save dialogs are Folio too.',
+			'Users are no longer in the input group, which let any program read every keyboard. Omareel needs it to record clicks and keystrokes: sudo adduser $USER input, then log in again.',
+			`Signed apt at ${OS_APT.href}, suite ${OS_APT.suite}: omaxian-base 0.4.2, omaxian-session 1.3.3-1, omaxian-voxtype 1.3.2-2, omaxian-strata 1.2.2-2, mygo-music 0.1.26.`
+		]
+	},
+	{
 		version: '0.4.1',
 		points: [
-			`Omaxian shell v${SHELL_VERSION}: an app grid under Menu > Apps, the Chezmoi Hound plugin, Folio 0.7.6 and Meeting Recorder 1.9.0.`,
+			'Omaxian shell v1.3.2: an app grid under Menu > Apps, the Chezmoi Hound plugin, Folio 0.7.6 and Meeting Recorder 1.9.0.',
 			'One ISO. The separate full image is gone.',
 			'VoxType 1.3.2 is preinstalled; the speech model is downloaded on first use.',
 			'A welcome window opens at the first login of an installed system.',
 			'Setup > Plugins > Change installed plugins adds or removes community plugins.',
 			'Fixed: the installer’s support and known-issues buttons open the browser, and “Add optional apps” no longer closes at once.',
-			`Signed apt at ${OS_APT.href}, suite ${OS_APT.suite}: omaxian-base 0.4.1, omaxian-session 1.3.2-1, omaxian-voxtype 1.3.2-1, omaxian-strata 1.2.2-2, mygo-music 0.1.26.`
+			'Packages in the signed apt repository: omaxian-base 0.4.1, omaxian-session 1.3.2-1, omaxian-voxtype 1.3.2-1.'
 		]
 	},
 	{
