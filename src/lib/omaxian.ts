@@ -1,7 +1,7 @@
 // Shared content for the Omaxian landing pages.
 // Sourced from github.com/aozora/omaxian (README, install-scripts.md,
 // community-plugins/README.md, community-apps/README.md, Omarchy v4.5.0 port).
-// Last synced: 2026-11-30 — omaxian v1.3.2 (v1.2.5 to v1.3.2 release notes,
+// Last synced: 2026-12-06 — omaxian v1.3.3 (v1.3.3 release notes,
 // community-apps/README.md, community-plugins/README.md). The repo’s main
 // branch may move ahead of this tag.
 
@@ -14,10 +14,10 @@ export const COMMUNITY_PLUGINS_DIR = `${REPO}/tree/main/community-plugins`;
 export const COMMUNITY_APPS_DIR = `${REPO}/tree/main/community-apps`;
 
 /** Published shell release. The OS ISO ships the same tag. */
-export const SHELL_VERSION = '1.3.2';
+export const SHELL_VERSION = '1.3.3';
 
 /** Upstream Omarchy tag this shell tracks. */
-export const OMARCHY_VERSION = '4.6.0-rc1';
+export const OMARCHY_VERSION = '4.6.0';
 
 // Site-wide (index page): the two ways to get Omaxian.
 export const SITE_TAGLINE =
@@ -129,6 +129,11 @@ export const FEATURES: Feature[] = [
 		blurb: 'Bring back what you missed. The last 50 notifications are kept.'
 	},
 	{
+		title: 'Dock modes',
+		blurb:
+			'Choose when the dock shows, under Settings > Dock. The bar is transparent by default; an existing setting is kept.'
+	},
+	{
 		title: 'Dock',
 		blurb: 'Pinned apps, running-app dots and hover magnification.'
 	},
@@ -160,12 +165,12 @@ export const FEATURES: Feature[] = [
 	{
 		title: 'Community plugins',
 		blurb:
-			'Opt-in weather, calculator, email and more. Add or remove them any time with omaxian-plugins.sh.'
+			'Opt-in weather, calculator, radar and more. Add or remove them any time with omaxian-plugins.sh.'
 	},
 	{
 		title: 'Community apps',
 		blurb:
-			'Eighteen standalone ports — file manager, viewers, editors, games, a theme maker and local music — each its own process and launcher, not a shell plugin.'
+			'Nineteen standalone ports — file manager, viewers, editors, games, a theme maker and local music — each its own process and launcher, not a shell plugin.'
 	}
 ];
 
@@ -228,13 +233,6 @@ export const COMMUNITY_PLUGINS: CommunityPlugin[] = [
 		upstream: 'thefreshoffice/omarchy-speaker-calibrator',
 		href: 'https://github.com/thefreshoffice/omarchy-speaker-calibrator',
 		blurb: 'Microphone-driven parametric speaker tuning for PipeWire.'
-	},
-	{
-		id: 'omamail',
-		label: 'Omamail',
-		upstream: 'huacnlee/omamail',
-		href: 'https://github.com/huacnlee/omamail',
-		blurb: 'Gmail, HEY, JMAP and IMAP in a Rust-backed client — bar toggle or mailto: handoff.'
 	},
 	{
 		id: 'io.github.adamcbrewer.voxtype-aura',
@@ -382,7 +380,7 @@ export const COMMUNITY_APPS: CommunityApp[] = [
 		upstream: 'omacom/folio',
 		href: 'https://github.com/omacom/folio',
 		blurb:
-			'Qt Quick file manager — grid, list and columns, Open and Save dialogs, Space previews, archive extraction, trash and drives, Omarchy theme.'
+			'Qt Quick file manager — grid, list and columns, folders-first sorting, Open and Save dialogs, Open With, Space previews, archive extraction, trash and drives, Omarchy theme.'
 	},
 	{
 		id: 'omaview',
@@ -451,6 +449,14 @@ export const COMMUNITY_APPS: CommunityApp[] = [
 		href: 'https://github.com/omacom/omareel',
 		blurb:
 			'Qt Quick and Rust screen recorder and editor. X11 capture goes through Flatpak gpu-screen-recorder. On a single monitor the overlays stay in the capture.'
+	},
+	{
+		id: 'omamail',
+		label: 'Omamail',
+		upstream: 'huacnlee/omamail',
+		href: 'https://github.com/huacnlee/omamail',
+		blurb:
+			'Mail and calendar for Gmail, Outlook, HEY, JMAP and IMAP, with an optional bar widget. Installs upstream’s release binary.'
 	}
 ];
 
