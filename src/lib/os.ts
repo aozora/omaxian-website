@@ -1,14 +1,14 @@
 // Shared content for the Omaxian OS page.
-// Release metadata matches the published 0.4.2 image at download.omaxian.org/releases/0.4.2/.
-// Last synced: 2026-12-06 — Omaxian OS 0.4.2 “Tato Shippuden” (shell v1.3.3, Linux 7.x and Mesa
-// from excalibur-backports). Facts are from aozora/omaxian-os branch omaxian-os-build
-// (README, CHANGELOG, docs/voxtype.md, docs/signing-key.md) and the live files.
+// Release metadata matches the published 0.4.3 image at download.omaxian.org/releases/0.4.3/.
+// Last synced: 2026-12-14 — Omaxian OS 0.4.3 “Tato Shippuden” (shell v1.3.5, Linux 7.x and Mesa
+// from excalibur-backports). Facts are from aozora/omaxian-os branch omaxian-0.4.3
+// (README, CHANGELOG, config/optional-groups.list) and the live files.
 
 import { SHELL_VERSION, type Shot } from '#lib/omaxian';
 
 export const OS_REPO = 'https://github.com/aozora/omaxian-os';
 
-export const OS_VERSION = '0.4.2';
+export const OS_VERSION = '0.4.3';
 export const OS_CODENAME = 'Tato Shippuden';
 /** Filename slug for OS_CODENAME, as published in the ISO name. */
 const OS_CODENAME_SLUG = 'tato-shippuden';
@@ -49,14 +49,14 @@ export interface Iso {
 }
 
 const ISO_FILE = `omaxian-${OS_VERSION}-${OS_CODENAME_SLUG}-amd64.iso`;
-const ISO_BYTES = 3_744_339_968;
+const ISO_BYTES = 4_237_271_040;
 
 /** Each release is a single image. */
 export const OS_ISO: Iso = {
 	file: ISO_FILE,
 	href: `${DOWNLOAD_BASE}/${ISO_FILE}`,
 	sha256Href: `${DOWNLOAD_BASE}/${ISO_FILE}.sha256`,
-	sha256: '75abb9c9d81db0416ac603270e0d4d87cdbb87fce3056948a909f641616a35be',
+	sha256: 'a2b6ca87e79b07cf08cccc9b2dadcdca71c6ce9d3d73a236c72290a82a1dedf9',
 	bytesLabel: `${ISO_BYTES.toLocaleString('en-US')} bytes`,
 	size: `${(ISO_BYTES / 1_000_000_000).toFixed(2)} GB`,
 	blurb: 'Desktop, core apps and voice dictation. The optional app groups come from the network.',
@@ -96,7 +96,7 @@ export const OS_FEATURES: OsFeature[] = [
 	{
 		title: 'Pick your apps at install time',
 		blurb:
-			'Chromium, Thunderbird, graphics, Telegram, containers and virtualization are optional groups. Untick what you don’t want.'
+			'Chromium, Thunderbird, graphics, Telegram, containers and virtualization are optional groups: untick what you don’t want. Tick Wine or the developer tools (Go, nvm with Node.js, pnpm, Bun) to add them.'
 	},
 	{
 		title: 'Strata, or Folio',
@@ -116,7 +116,7 @@ export const OS_FEATURES: OsFeature[] = [
 	{
 		title: 'Community apps and plugins',
 		blurb:
-			'All nineteen community apps are in every home, built ahead of time, so nothing compiles on your machine. Community plugins are optional: tick them on the installer’s Community plugins page.'
+			'All twenty community apps are in every home, built ahead of time, so nothing compiles on your machine. Community plugins are optional: tick them on the installer’s Community plugins page.'
 	},
 	{
 		title: 'Kept up to date, in your home too',
@@ -139,9 +139,9 @@ export const OS_FEATURES: OsFeature[] = [
 			'At the first login it explains how to add apps, set up VoxType and manage plugins. Reopen it from the Omaxian menu under Welcome.'
 	},
 	{
-		title: 'Laptop hardware, without systemd',
+		title: 'Hardware support, without systemd',
 		blurb:
-			'thermald, sensors, GPU switching and Thunderbolt get sysvinit scripts that stay idle when the hardware is absent. Intel, Cirrus and SOF audio firmware comes from backports.'
+			'thermald, sensors, GPU switching and Thunderbolt get sysvinit scripts that stay idle when the hardware is absent. Firmware for common Wi-Fi, Bluetooth, audio and NVIDIA hardware is included, with Intel and AMD microcode updates and drivers for many printers.'
 	},
 	{
 		title: 'One look from boot to desktop',
@@ -159,7 +159,7 @@ export interface StackLayer {
 export const OS_STACK: StackLayer[] = [
 	{
 		layer: 'Apps',
-		what: 'Nineteen community apps, two browsers, and your picks',
+		what: 'Twenty community apps, two browsers, and your picks',
 		note: 'Brave and LibreWolf by default. Strata is the file manager. Optional groups are chosen in the installer.'
 	},
 	{
@@ -216,7 +216,7 @@ export const OS_STEPS: OsStep[] = [
 	},
 	{
 		title: 'Write it to a USB stick',
-		text: 'dd works, and so does any image writer you already use. A 4 GB stick is enough.'
+		text: 'dd works, and so does any image writer you already use. An 8 GB stick is enough.'
 	},
 	{
 		title: 'Boot, look around, install',
@@ -234,6 +234,7 @@ export const OS_OPTIONAL: TermLine[] = [
 	{ cmd: 'omaxian-optional', note: 'interactive menu' },
 	{ cmd: 'omaxian-optional list', note: 'groups and AppImages, with status' },
 	{ cmd: 'omaxian-optional install containers shotcut' },
+	{ cmd: 'omaxian-optional install wine dev-go', note: 'Windows programs and Go' },
 	{ cmd: 'omaxian-plugins', note: 'add or remove community plugins' }
 ];
 
@@ -286,6 +287,7 @@ export const OS_APPS: AppGroup[] = [
 			'Flowtunes',
 			'Fantasi',
 			'omarchy-local-ai',
+			'Omazed',
 			'Brave',
 			'LibreWolf',
 			'KeePassXC',
@@ -325,7 +327,7 @@ export const OS_APPS: AppGroup[] = [
 	},
 	{
 		title: 'Optional groups',
-		note: 'Chosen in the installer. Ticked by default, except the extra apps named as unticked.',
+		note: 'Chosen in the installer. Ticked by default, except those named as unticked.',
 		apps: [
 			'Chromium',
 			'Thunderbird',
@@ -337,7 +339,9 @@ export const OS_APPS: AppGroup[] = [
 			'Podman, Buildah and Distrobox',
 			'QEMU/KVM, virt-manager and GNOME Boxes',
 			'ElecWhat, LocalSend, MarkText and Obsidian',
-			'Cursor, Grok Bot, Rebased, RustDesk, Shotcut and Teams for Linux (unticked)'
+			'Cursor, Grok Bot, Rebased, RustDesk, Shotcut and Teams for Linux (unticked)',
+			'Wine (unticked)',
+			'Developer Tools: Go, nvm with Node.js, pnpm and Bun (unticked)'
 		]
 	},
 	{
@@ -372,9 +376,25 @@ export interface OsReleaseNote {
 /** Newest first. Describes what changed in a point release; the rest of this file describes the current images. */
 export const OS_RELEASE_NOTES: OsReleaseNote[] = [
 	{
+		version: '0.4.3',
+		points: [
+			`Omaxian shell v${SHELL_VERSION}, synced to Omarchy 4.6.1: icon sets install and remove from the menu, and repeated Bluetooth names are grouped.`,
+			'The installer offers Wine (WineHQ stable) and Developer Tools: Go, nvm with Node.js LTS, pnpm and Bun. They are downloaded after installation; omaxian-optional adds them later.',
+			'More hardware works out of the box: firmware for MediaTek, Qualcomm Atheros, Broadcom and older Marvell wireless, and for NVIDIA graphics with nouveau.',
+			'Intel and AMD CPU microcode updates are installed.',
+			'Printer drivers for Brother lasers, Epson inkjets and many other models, next to the HP ones.',
+			'Apps: the new Omazed (Zed theme sync), omarchy-local-ai 0.25.0, Disktree 1.6.0, Omamail 0.15.2 and Folio 0.8.7.',
+			'Fixed: ticking an extra app or a community plugin in the installer now installs it. Since 0.4.0 the choice was silently ignored.',
+			'32-bit libraries for Wine and Steam now come from backports, so they install next to the newer Mesa and PipeWire.',
+			'The deprecated sysstats bar widget, feh and radeontop are no longer installed.',
+			'Installed systems get the new firmware, microcode and printer drivers with sudo apt update && sudo apt upgrade.',
+			`Signed apt at ${OS_APT.href}, suite ${OS_APT.suite}: omaxian-base 0.4.3, omaxian-session 1.3.5-1, omaxian-voxtype 1.3.2-2, omaxian-strata 1.2.2-2, mygo-music 0.1.26.`
+		]
+	},
+	{
 		version: '0.4.2',
 		points: [
-			`Omaxian shell v${SHELL_VERSION}, synced to Omarchy 4.6.0: a transparent bar by default, dock visibility modes, a new logo and wordmark.`,
+			'Omaxian shell v1.3.3, synced to Omarchy 4.6.0: a transparent bar by default, dock visibility modes, a new logo and wordmark.',
 			'Upgrades now update existing users too. At the next login the shell and bundled apps in your home are refreshed. Settings are never touched, and one edited shell file keeps your whole shell as it is. Replaced files go to ~/.local/state/omaxian/home-backup.',
 			'Apps: omarchy-local-ai 0.22.0, Omawrite 0.7.9, and newer Checkmate, Fantasi, Flowtunes and Folio. Omamail is now an app instead of a plugin.',
 			'Encrypted installs ask for the disk password once, on a new boot screen, and use LUKS2. Erase disk, Replace a partition and Install alongside make a separate, unencrypted 1 GiB /boot, so the kernel and initramfs are not encrypted. Systems already installed keep their partitions.',

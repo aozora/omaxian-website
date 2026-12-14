@@ -1,7 +1,7 @@
 // Shared content for the Omaxian landing pages.
 // Sourced from github.com/aozora/omaxian (README, install-scripts.md,
 // community-plugins/README.md, community-apps/README.md, Omarchy v4.5.0 port).
-// Last synced: 2026-12-06 — omaxian v1.3.3 (v1.3.3 release notes,
+// Last synced: 2026-12-14 — omaxian v1.3.5 (v1.3.4 and v1.3.5 release notes,
 // community-apps/README.md, community-plugins/README.md). The repo’s main
 // branch may move ahead of this tag.
 
@@ -14,10 +14,10 @@ export const COMMUNITY_PLUGINS_DIR = `${REPO}/tree/main/community-plugins`;
 export const COMMUNITY_APPS_DIR = `${REPO}/tree/main/community-apps`;
 
 /** Published shell release. The OS ISO ships the same tag. */
-export const SHELL_VERSION = '1.3.3';
+export const SHELL_VERSION = '1.3.5';
 
 /** Upstream Omarchy tag this shell tracks. */
-export const OMARCHY_VERSION = '4.6.0';
+export const OMARCHY_VERSION = '4.6.1';
 
 // Site-wide (index page): the two ways to get Omaxian.
 export const SITE_TAGLINE =
@@ -129,6 +129,10 @@ export const FEATURES: Feature[] = [
 		blurb: 'Bring back what you missed. The last 50 notifications are kept.'
 	},
 	{
+		title: 'Icon sets',
+		blurb: 'Install or remove them from the menu, under Style > Install Icons and Remove Icons.'
+	},
+	{
 		title: 'Dock modes',
 		blurb:
 			'Choose when the dock shows, under Settings > Dock. The bar is transparent by default; an existing setting is kept.'
@@ -170,7 +174,7 @@ export const FEATURES: Feature[] = [
 	{
 		title: 'Community apps',
 		blurb:
-			'Nineteen standalone ports — file manager, viewers, editors, games, a theme maker and local music — each its own process and launcher, not a shell plugin.'
+			'Twenty standalone ports — file manager, viewers, editors, games, theme tools and local music — each its own process and launcher, not a shell plugin.'
 	}
 ];
 
@@ -457,6 +461,14 @@ export const COMMUNITY_APPS: CommunityApp[] = [
 		href: 'https://github.com/huacnlee/omamail',
 		blurb:
 			'Mail and calendar for Gmail, Outlook, HEY, JMAP and IMAP, with an optional bar widget. Installs upstream’s release binary.'
+	},
+	{
+		id: 'omazed',
+		label: 'Omazed',
+		upstream: 'APS6/omazed',
+		href: 'https://github.com/APS6/omazed',
+		blurb:
+			'Keeps the Zed editor’s theme in step with the Omarchy theme. Zed is installed separately.'
 	}
 ];
 
