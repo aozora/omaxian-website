@@ -1,14 +1,14 @@
 // Shared content for the Omaxian OS page.
-// Release metadata matches the published 0.4.3 image at download.omaxian.org/releases/0.4.3/.
-// Last synced: 2026-12-14 — Omaxian OS 0.4.3 “Tato Shippuden” (shell v1.3.5, Linux 7.x and Mesa
-// from excalibur-backports). Facts are from aozora/omaxian-os branch omaxian-0.4.3
+// Release metadata matches the published 0.4.4 image at download.omaxian.org/releases/0.4.4/.
+// Last synced: 2026-12-20 — Omaxian OS 0.4.4 “Tato Shippuden” (shell v1.3.8, Linux 7.x and Mesa
+// from excalibur-backports). Facts are from aozora/omaxian-os branch omaxian-0.4.4-published
 // (README, CHANGELOG, config/optional-groups.list) and the live files.
 
 import { SHELL_VERSION, type Shot } from '#lib/omaxian';
 
 export const OS_REPO = 'https://github.com/aozora/omaxian-os';
 
-export const OS_VERSION = '0.4.3';
+export const OS_VERSION = '0.4.4';
 export const OS_CODENAME = 'Tato Shippuden';
 /** Filename slug for OS_CODENAME, as published in the ISO name. */
 const OS_CODENAME_SLUG = 'tato-shippuden';
@@ -49,14 +49,14 @@ export interface Iso {
 }
 
 const ISO_FILE = `omaxian-${OS_VERSION}-${OS_CODENAME_SLUG}-amd64.iso`;
-const ISO_BYTES = 4_237_271_040;
+const ISO_BYTES = 4_265_951_232;
 
 /** Each release is a single image. */
 export const OS_ISO: Iso = {
 	file: ISO_FILE,
 	href: `${DOWNLOAD_BASE}/${ISO_FILE}`,
 	sha256Href: `${DOWNLOAD_BASE}/${ISO_FILE}.sha256`,
-	sha256: 'a2b6ca87e79b07cf08cccc9b2dadcdca71c6ce9d3d73a236c72290a82a1dedf9',
+	sha256: 'e7b1b25c9e182ebcd67b07722b04bbacb94f9f32d5b09113c4aae1d0c54119c2',
 	bytesLabel: `${ISO_BYTES.toLocaleString('en-US')} bytes`,
 	size: `${(ISO_BYTES / 1_000_000_000).toFixed(2)} GB`,
 	blurb: 'Desktop, core apps and voice dictation. The optional app groups come from the network.',
@@ -96,7 +96,7 @@ export const OS_FEATURES: OsFeature[] = [
 	{
 		title: 'Pick your apps at install time',
 		blurb:
-			'Chromium, Thunderbird, graphics, Telegram, containers and virtualization are optional groups: untick what you don’t want. Tick Wine or the developer tools (Go, nvm with Node.js, pnpm, Bun) to add them.'
+			'Chromium, Thunderbird, graphics, Telegram, containers and virtualization are optional groups: untick what you don’t want. Tick Wine or the developer tools (Go, nvm with Node.js, pnpm, Bun, GitHub CLI) to add them.'
 	},
 	{
 		title: 'Strata, or Folio',
@@ -297,6 +297,7 @@ export const OS_APPS: AppGroup[] = [
 			'Remmina',
 			'Timeshift',
 			'GParted',
+			'Synaptic',
 			'Flameshot',
 			'btop',
 			'Tor Browser launcher',
@@ -341,7 +342,7 @@ export const OS_APPS: AppGroup[] = [
 			'ElecWhat, LocalSend, MarkText and Obsidian',
 			'Cursor, Grok Bot, Rebased, RustDesk, Shotcut and Teams for Linux (unticked)',
 			'Wine (unticked)',
-			'Developer Tools: Go, nvm with Node.js, pnpm and Bun (unticked)'
+			'Developer Tools: Go, nvm with Node.js, pnpm, Bun and GitHub CLI (unticked)'
 		]
 	},
 	{
@@ -376,9 +377,21 @@ export interface OsReleaseNote {
 /** Newest first. Describes what changed in a point release; the rest of this file describes the current images. */
 export const OS_RELEASE_NOTES: OsReleaseNote[] = [
 	{
+		version: '0.4.4',
+		points: [
+			`Omaxian shell v${SHELL_VERSION}, synced to Omarchy 4.6.1.`,
+			'GTK and Qt applications follow the light or dark mode of the theme, live. Dark is the default, and a GTK theme you chose yourself is kept.',
+			'Synaptic is preinstalled, and Strata is updated to 1.4.0.',
+			'Developer Tools adds the GitHub CLI (gh), from GitHub’s apt repository.',
+			'Fixed: an AppImage integrated by Gear Lever was listed twice in the app menu.',
+			'Fixed: AppImages added after installation were missing from the menu and from Gear Lever. Affected ones are repaired at the next login.',
+			`Signed apt at ${OS_APT.href}, suite ${OS_APT.suite}: omaxian-base 0.4.4, omaxian-session 1.3.8-1, omaxian-voxtype 1.3.2-2, omaxian-strata 1.4.0-1, mygo-music 0.1.26.`
+		]
+	},
+	{
 		version: '0.4.3',
 		points: [
-			`Omaxian shell v${SHELL_VERSION}, synced to Omarchy 4.6.1: icon sets install and remove from the menu, and repeated Bluetooth names are grouped.`,
+			'Omaxian shell v1.3.5, synced to Omarchy 4.6.1: icon sets install and remove from the menu, and repeated Bluetooth names are grouped.',
 			'The installer offers Wine (WineHQ stable) and Developer Tools: Go, nvm with Node.js LTS, pnpm and Bun. They are downloaded after installation; omaxian-optional adds them later.',
 			'More hardware works out of the box: firmware for MediaTek, Qualcomm Atheros, Broadcom and older Marvell wireless, and for NVIDIA graphics with nouveau.',
 			'Intel and AMD CPU microcode updates are installed.',

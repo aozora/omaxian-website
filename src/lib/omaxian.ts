@@ -1,7 +1,7 @@
 // Shared content for the Omaxian landing pages.
 // Sourced from github.com/aozora/omaxian (README, install-scripts.md,
 // community-plugins/README.md, community-apps/README.md, Omarchy v4.5.0 port).
-// Last synced: 2026-12-14 — omaxian v1.3.5 (v1.3.4 and v1.3.5 release notes,
+// Last synced: 2026-12-20 — omaxian v1.3.8 (v1.3.6 to v1.3.8 release notes,
 // community-apps/README.md, community-plugins/README.md). The repo’s main
 // branch may move ahead of this tag.
 
@@ -14,7 +14,7 @@ export const COMMUNITY_PLUGINS_DIR = `${REPO}/tree/main/community-plugins`;
 export const COMMUNITY_APPS_DIR = `${REPO}/tree/main/community-apps`;
 
 /** Published shell release. The OS ISO ships the same tag. */
-export const SHELL_VERSION = '1.3.5';
+export const SHELL_VERSION = '1.3.8';
 
 /** Upstream Omarchy tag this shell tracks. */
 export const OMARCHY_VERSION = '4.6.1';
@@ -312,7 +312,8 @@ export interface CommunityApp {
 	blurb: string;
 }
 
-// Standalone apps. Not installed by scripts/setup.sh, install.sh, or deploy.sh.
+// Standalone apps. Not installed by install.sh or deploy.sh; scripts/setup.sh
+// installs only omaview (not with --minimal).
 // Install via omaxian-install.sh TUI or scripts/install-community-apps.sh.
 // Each app's install.sh downloads a pinned binary by default; --from-source builds.
 // disktree currently has no pin, so it always builds from source.
@@ -392,7 +393,7 @@ export const COMMUNITY_APPS: CommunityApp[] = [
 		upstream: 'omacom/omaview',
 		href: 'https://github.com/omacom/omaview',
 		blurb:
-			'Qt Quick picture viewer and media player. Optional heif-thumbnailer covers HEIC and AVIF.'
+			'Qt Quick picture viewer and media player; the setup script installs it as the default picture viewer. Optional heif-thumbnailer covers HEIC and AVIF.'
 	},
 	{
 		id: 'hype',
